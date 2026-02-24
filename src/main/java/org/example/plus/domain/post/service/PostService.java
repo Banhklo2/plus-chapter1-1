@@ -24,9 +24,9 @@ public class PostService {
             ()-> new IllegalArgumentException("등록된 사용자가 없습니다.")
         );
 
-        Post post = postRepository.save(new Post(content, user));
+        Post post = postRepository.save(new Post(content, user.getId()));
 
-        return PostDto.from(post);
+        return PostDto.from(post, user.getUsername());
 
     }
 
@@ -39,7 +39,7 @@ public class PostService {
 
     public List<PostDto> getPostListByUsername(String username) {
 
-        User user = userRepository.findUserByUsername(username).orElseThrow(
+        /*User user = userRepository.findUserByUsername(username).orElseThrow(
             () -> new IllegalArgumentException("등록된 사용자가 없습니다.")
         );
 
@@ -49,7 +49,8 @@ public class PostService {
         // post List 를 postDto list로 변환 한것이다.
         return postList.stream()
             .map(PostDto::from)
-            .collect(Collectors.toList());
+            .collect(Collectors.toList());*/
+        return null;
     }
 
     public List<PostSummaryDto> getPostSummaryListByUsername(String username) {
